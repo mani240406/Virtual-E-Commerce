@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Try-On System | Project Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #2c5364, #203a43, #0f2027);
+      color: #f5f5f5;
+      line-height: 1.6;
+      perspective: 1500px;
+      overflow-x: hidden;
+    }
+
+    header {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2c5364, #203a43, #0f2027);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    header p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    header img {
+      margin-top: 30px;
+      width: 280px;
+      border-radius: 50%;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #1b1b1b, #242424);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      transform-style: preserve-3d;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.6s ease;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: 0.6s;
+    }
+
+    .card:hover::before {
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-15px) rotateX(6deg) rotateY(-6deg) scale(1.03);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.7);
+    }
+
+    .card h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: #ffb703;
+    }
+
+    .card p, .card li {
+      font-size: 15px;
+      color: #ddd;
+    }
+
+    ul {
+      margin-left: 18px;
+    }
+
+    .tags span {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff7a18, #ffb347);
+      color: #1b1b1b;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin: 6px 6px 0 0;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .top-team {
+      max-width: 1000px;
+      margin: 40px auto 20px;
+      padding: 30px 20px;
+      text-align: center;
+      background: linear-gradient(145deg, #1b1b1b, #242424);
+      border-radius: 30px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    }
+
+    .top-team h2 {
+      color: #ffb703;
+      margin-bottom: 20px;
+      font-size: 26px;
+    }
+
+    .top-team-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px 25px;
+    }
+
+    .top-team-list span {
+      background: linear-gradient(145deg, #202020, #2b2b2b);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      border-left: 4px solid #ffb703;
+    }
+
+    .outcome-card {
+      margin-bottom: 60px;
+
+      border-radius: 12px 40px 12px 40px;
+      background: linear-gradient(145deg, #202020, #2b2b2b);
+      border-left: 5px solid #ffb703;
+    }
+
+    .phase-card {
+      margin-bottom: 60px;
+
+      border-radius: 40px 12px;
+      background: linear-gradient(145deg, #1c1c1c, #292929);
+      border-left: 5px solid #ffb703;
+    }
+
+    .future-card {
+      margin-bottom: 60px;
+
+      border-radius: 12px 40px 12px 40px;
+      background: linear-gradient(145deg, #202020, #2b2b2b);
+      border-left: 5px solid #ffb703;
+    }
+
+    .special-card {
+      margin-top: 60px;
+      margin-bottom: 60px;
+
+      border-radius: 12px 40px 12px 40px;
+      background: linear-gradient(145deg, #202020, #2b2b2b);
+      border-left: 5px solid #ffb703;
+      position: relative;
+    }
+
+    
+
+    .special-card h2,
+    .special-card p,
+    .special-card li {
+      color: #ddd;
+    }
+
+    .team-card {
+      margin-bottom: 60px;
+
+      border-radius: 12px;
+      background: linear-gradient(145deg, #1f1f1f, #2a2a2a);
+      border: 1px dashed rgba(255,255,255,0.2);
+    }
+
+    .team-card ul {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .team-card li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .adv-card {
+      margin-bottom: 60px;
+
+      border-radius: 12px 40px 12px 40px;
+      background: linear-gradient(145deg, #202020, #2b2b2b);
+      border-left: 5px solid #ffb703;
+    }
+
+    .disadv-card {
+      margin-bottom: 60px;
+
+      border-radius: 12px 40px 12px 40px;
+      background: linear-gradient(145deg, #1e1e1e, #292929);
+      border-left: 5px solid #ffb703;
+    }
+
+    .thankyou-card {
+      margin-top: 80px;
+      margin-bottom: 80px;
+
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at top, #2a2a2a, #121212);
+      border-radius: 50px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.7);
+      animation: thankFloat 2.5s ease-in-out infinite;
+    }
+
+    .thankyou-card h2 {
+      font-size: 42px;
+      color: #ffb703;
+      margin-bottom: 15px;
+    }
+
+    .thankyou-card p {
+      font-size: 16px;
+      color: #ddd;
+      max-width: 500px;
+    }
+
+    @keyframes thankFloat {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Virtual Try-On System for E-Commerce</h1>
+    <p>Final Semester Project – Portfolio Proposal</p>
+    <img src="Image 01.png" alt="Fashion shopping"
+     style="width:100%;max-width:700px;height:auto;margin-top:20px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.3);" />
+  </header>
+
+  <!-- Top Team Members Section -->
+  <section class="top-team">
+    <h2>Team Members</h2>
+    <div class="top-team-list">
+      <span>Mohammed Yaseen (2303031460121)</span>
+      <span>Yalamsetti Manikanta (2303031460185)</span>
+      <span>Burra Rikshith (2303031460027)</span>
+      <span>Navundru Mahanth (2303031460197)</span>
+      <span>Manukurthi Mokshagna (2303031460124)</span>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Abstract</h2>
+      <p>This project focuses on improving online shopping for clothes. Many users cannot try clothes before buying, which causes confusion and returns.</p>
+      <p>The Virtual Try-On System allows users to upload a photo and see how selected clothes look on them. This helps users choose better and shop with more confidence.</p>
+    </div>
+
+    <div class="card">
+      <h2>Introduction</h2>
+      <p>Online shopping has become very common, but buying clothes online is still difficult. The main reason is that users cannot try clothes before purchasing.</p>
+      <p>Because of this, users feel unsure about size, fit, and overall look. Many products are returned after delivery.</p>
+      <p>This project introduces a simple virtual try-on system to solve this problem and make online shopping easier and clearer for users.</p>
+    </div>
+
+    <div class="card">
+      <h2>Project Domain and Type</h2>
+      <p><strong>Domain:</strong> Artificial Intelligence / Computer Vision</p>
+      <p>This project uses image processing and computer vision techniques to analyze user photos and apply clothing digitally.</p>
+      <p><strong>Project Type:</strong> Web-Based Application</p>
+      <p>The system will be developed as a web application so users can access it easily through a browser without installing any software.</p>
+    </div>
+
+    <div class="card">
+      <h2>Problem Statement</h2>
+      <p>In online shopping, customers cannot try clothes before buying them. Because of this, many people are not sure about size, fit, or look. After delivery, they may not like the product and return it.</p>
+      <p>This creates problems for both customers and sellers. Customers waste time and money. Sellers face more returns and losses. A simple solution is needed to help users see how clothes look before buying.</p>
+    </div>
+
+    <div class="card">
+      <h2>Project Objective</h2>
+      <p>The main goal of this project is to make online shopping easier and better for users.</p>
+      <ul>
+        <li>To build a system where users can try clothes online</li>
+        <li>To allow users to upload their photo and select a dress</li>
+        <li>To show how the selected dress looks on the user</li>
+        <li>To help users make better buying decisions</li>
+        <li>To reduce the number of product returns</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Proposed Solution</h2>
+      <p>In this system, the user will first upload a clear photo. Then the user will choose a dress from the online store. The system will place the dress on the user’s photo.</p>
+      <p>This helps the user see how the dress looks before buying. It makes shopping simple, clear, and more confident.</p>
+    </div>
+
+    <div class="card">
+      <h2>Project Scope</h2>
+      <p>This project will focus on the main features needed for a virtual try-on system.</p>
+      <ul>
+        <li>User can upload their image</li>
+        <li>User can choose clothes from a list</li>
+        <li>System will show the try-on result</li>
+        <li>Simple and easy user interface</li>
+      </ul>
+      <p>This project will not include advanced features like payment systems or mobile apps.</p>
+    </div>
+
+    <div class="card">
+      <h2>Preview Idea</h2>
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b" alt="Virtual try on concept" style="width:100%;border-radius:18px;margin-top:10px;box-shadow:0 20px 40px rgba(0,0,0,0.5);" />
+      <p style="margin-top:12px;opacity:0.85;">This image gives a simple idea of how users can see clothes on themselves before buying.</p>
+    </div>
+
+    <div class="card">
+      <h2>System Architecture (Simple)</h2>
+      <p>The system will work in simple steps.</p>
+      <p>User uploads photo → Web application receives data → Image processing is done → Virtual try-on is created → Result is shown to the user.</p>
+      <p>Each step works together to give the final result.</p>
+    </div>
+
+    <div class="card">
+      <h2>System Flow Diagram</h2>
+      <p>This flowchart shows how the system works step by step. It helps users and reviewers understand the process easily.</p>
+      <img src="https://via.placeholder.com/800x400?text=Add+System+Flowchart+Here" alt="System Flowchart" style="width:100%;margin-top:15px;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,0.5);" />
+      <p style="margin-top:12px;opacity:0.85;">The final flowchart image will be added here during project documentation.</p>
+    </div>
+
+    <div class="card">
+      <h2>Technologies Used</h2>
+      <p>The following tools and technologies will be used to build this project.</p>
+      <div class="tags">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Python</span>
+        <span>Flask</span>
+        <span>OpenCV</span>
+      </div>
+      <p>These technologies are easy to use and suitable for building a web-based system.</p>
+    </div>
+    </div>
+
+    <div class="card special-card">
+      <h2>Why This Project Is Useful</h2>
+      <p>This project is useful for both customers and online sellers.</p>
+      <ul>
+        <li>Helps users see clothes before buying</li>
+        <li>Reduces size and fit confusion</li>
+        <li>Lowers product returns</li>
+        <li>Saves time and money</li>
+      </ul>
+    </div>
+
+    <div class="card adv-card">
+      <h2>Advantages</h2>
+      <ul>
+        <li>Users can see clothes before buying</li>
+        <li>Helps users choose the right size and fit</li>
+        <li>Reduces product returns</li>
+        <li>Saves time for customers and sellers</li>
+        <li>Improves online shopping experience</li>
+        <li>Increases customer confidence</li>
+        <li>Easy to use and understand</li>
+      </ul>
+    </div>
+
+    <div class="card disadv-card">
+      <h2>Disadvantages</h2>
+      <ul>
+        <li>Needs a clear photo from the user</li>
+        <li>Results may not be 100% accurate</li>
+        <li>Depends on internet connection</li>
+        <li>Image quality can affect output</li>
+        <li>Limited clothing styles in early stage</li>
+      </ul>
+    </div>
+
+    <div class="card outcome-card">
+      <h2>Expected Outcome</h2>
+      <p>After completing this project, users will be able to see how clothes look on them before buying.</p>
+      <p>This will help users feel more confident while shopping online. It will also help sellers reduce product returns.</p>
+    </div>
+
+    <div class="card phase-card">
+      <h2>Project Phases</h2>
+      <p>The project will be completed step by step.</p>
+      <ul>
+        <li>Understanding the project requirements</li>
+        <li>Designing the system layout</li>
+        <li>Developing the application</li>
+        <li>Testing the system</li>
+        <li>Preparing final documentation</li>
+      </ul>
+    </div>
+
+    <div class="card future-card">
+      <h2>Future Improvements</h2>
+      <p>In the future, more features can be added to improve the system.</p>
+      <ul>
+        <li>Support for mobile phones</li>
+        <li>More types of clothes</li>
+        <li>Better image matching</li>
+        <li>User profile and history</li>
+      </ul>
+    </div>
+
+    
+
+    <div class="card">
+      <h2>Any Doubts Regarding This Project</h2>
+      <p>If there are any questions or doubts about this project, they can be discussed with the team.</p>
+      <p>We are open to suggestions, feedback, and improvements related to the project idea, features, or design.</p>
+      <p>This section is included to make communication clear and smooth during the project review.</p>
+    </div>
+
+    <div class="thankyou-card">
+      <h2>Thank You</h2>
+      <p>Thank you for taking the time to review our project.</p>
+      <p>We appreciate your feedback and guidance.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Final Semester Project Portfolio</p>
+  </footer>
+
+</body>
+</html>
